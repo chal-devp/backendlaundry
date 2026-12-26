@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00554B"><title>LaundryGo — Operations Console</title>
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <section id="loginView" class="login-shell">
+    <div class="login-brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="eyebrow">LAUNDRYGO PLATFORM</p>
+      <h1>Every garment, every handoff, in view.</h1>
+      <p class="muted">A dedicated control room for order flow, partner laundries, riders, settlements, and platform trust.</p>
+    </div>
+    <form id="loginForm" class="login-card">
+      <h2>Administrator sign in</h2>
+      <p class="muted small">Only accounts with the ADMIN role can open this console.</p>
+      <label>Email<input id="loginEmail" type="email" autocomplete="username" value="admin@laundrygo.local" required></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Administrator password" required></label>
+      <button class="btn primary wide" type="submit">Sign in to console</button>
+      <p id="loginError" class="error" role="alert"></p>
+      <p class="hint small">Seed accounts and passwords are documented in the repository README (local development only).</p>
+    </form>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="bubble-logo">L</div><div><strong>LaundryGo</strong><small>Operations Console</small></div></div>
+      <nav id="nav" aria-label="Primary">
+        <button data-page="overview" class="active">Overview</button>
+        <button data-page="orders">Orders <span id="navOrdersBadge" class="badge"></span></button>
+        <button data-page="laundries">Laundries</button>
+        <button data-page="approvals">Approvals <span id="approvalsBadge" class="badge"></span></button>
+        <button data-page="users">Users</button>
+        <button data-page="payments">Payments</button>
+        <button data-page="reports">Reports</button>
+        <button data-page="support">Support</button>
+      </nav>
+      <div class="side-footer">
+        <div id="adminIdentity" class="identity"></div>
+        <button id="logoutBtn" class="btn ghost wide">Sign out</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button id="menuBtn" class="icon-btn mobile-only" aria-label="Toggle navigation">☰</button><div><p class="eyebrow" id="pageEyebrow">PLATFORM CONTROL</p><h2 id="pageTitle">Overview</h2></div></div>
+        <div class="top-actions"><span id="connectionPill" class="status-pill good">Connected</span><button id="refreshBtn" class="btn subtle">Refresh</button></div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <section id="content" class="content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawer" class="drawer hidden" aria-label="Details"><div id="drawerContent"></div></aside>
+  <script src="/admin/app.js" defer></script>
+</body>
+</html>
